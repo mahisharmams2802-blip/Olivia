@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Praneel, from Mahi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Playfair+Display:wght@500;600;700&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0505;
+    --charcoal:#160b0b;
+    --deep-red:#3d0a0a;
+    --crimson:#8a1414;
+    --bright-red:#b91c1c;
+    --gold:#c9a227;
+    --gold-soft:#e3c878;
+    --cream:#f3e6d8;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--black);
+    color:var(--cream);
+    font-family:'Cormorant Garamond', serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+
+  /* ---------- floating petals background ---------- */
+  #petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+  .petal{position:absolute;top:-5%;font-size:16px;color:var(--bright-red);opacity:.55;animation:fall linear infinite;}
+  @keyframes fall{
+    0%{transform:translateY(-10vh) rotate(0deg);opacity:0;}
+    10%{opacity:.55;}
+    100%{transform:translateY(110vh) rotate(360deg);opacity:0;}
+  }
+
+  /* ---------- lock screen ---------- */
+  #lockscreen{
+    position:fixed;inset:0;z-index:10;
+    display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse at center, var(--charcoal) 0%, var(--black) 75%);
+    transition:opacity 1s ease, visibility 1s ease;
+  }
+  #lockscreen.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+  .lock-card{
+    text-align:center;
+    padding:50px 40px;
+    border:1px solid var(--gold);
+    border-radius:4px;
+    background:rgba(20,8,8,0.6);
+    max-width:380px;
+    width:90%;
+    box-shadow:0 0 40px rgba(185,28,28,0.25);
+  }
+  .lock-heart{font-size:44px;color:var(--bright-red);animation:pulse 1.8s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
+  .lock-title{
+    font-family:'Playfair Display', serif;
+    font-size:22px;letter-spacing:1px;
+    color:var(--gold-soft);
+    margin:18px 0 6px;
+  }
+  .lock-sub{font-size:16px;color:#d8b9b9;margin-bottom:26px;font-style:italic;}
+  #pwd-input{
+    width:100%;
+    background:transparent;
+    border:none;border-bottom:1.5px solid var(--gold);
+    color:var(--cream);
+    font-family:'Cormorant Garamond', serif;
+    font-size:22px;text-align:center;letter-spacing:6px;
+    padding:10px 0;outline:none;
+  }
+  #pwd-input::placeholder{color:#7a6a6a;letter-spacing:2px;font-size:15px;}
+  #unlock-btn{
+    margin-top:24px;
+    background:var(--deep-red);
+    border:1px solid var(--gold);
+    color:var(--gold-soft);
+    font-family:'Playfair Display', serif;
+    font-size:14px;letter-spacing:2px;text-transform:uppercase;
+    padding:12px 34px;
+    cursor:pointer;
+    border-radius:2px;
+    transition:background .3s;
+  }
+  #unlock-btn:hover{background:var(--bright-red);}
+  .shake{animation:shake .4s;}
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    20%{transform:translateX(-8px);}
+    40%{transform:translateX(8px);}
+    60%{transform:translateX(-6px);}
+    80%{transform:translateX(6px);}
+  }
+  .lock-error{color:var(--bright-red);font-size:14px;margin-top:12px;height:16px;letter-spacing:1px;}
+
+  /* ---------- main content ---------- */
+  #content{
+    position:relative;z-index:2;
+    max-width:680px;margin:0 auto;
+    padding:60px 26px 100px;
+    display:none;
+  }
+  #content.show{display:block;animation:fadeUp 1.2s ease;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+  .top-bar{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:10px;
+  }
+  .music-btn{
+    background:transparent;border:1px solid var(--gold);color:var(--gold-soft);
+    font-family:'Cormorant Garamond', serif;font-size:13px;letter-spacing:1px;
+    padding:8px 14px;border-radius:20px;cursor:pointer;
+  }
+  .music-btn:hover{background:rgba(201,162,39,0.12);}
+
+  .header-block{text-align:center;margin:30px 0 40px;}
+  .eyebrow{
+    letter-spacing:4px;text-transform:uppercase;font-size:12px;
+    color:var(--gold);font-family:'Playfair Display', serif;
+  }
+  .main-title{
+    font-family:'Dancing Script', cursive;
+    font-weight:700;
+    font-size:56px;
+    color:var(--bright-red);
+    margin:10px 0 4px;
+    text-shadow:0 0 24px rgba(185,28,28,0.4);
+  }
+  .subtitle{font-size:19px;color:#d8b9b9;font-style:italic;}
+
+  .divider{
+    display:flex;align-items:center;gap:14px;margin:34px 0;
+    color:var(--gold);
+  }
+  .divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg, transparent, var(--gold), transparent);}
+  .divider span{font-size:20px;}
+
+  /* countdown */
+  .countdown-wrap{text-align:center;margin:38px 0 46px;}
+  .countdown-label{font-size:14px;letter-spacing:2px;color:var(--gold-soft);text-transform:uppercase;font-family:'Playfair Display',serif;margin-bottom:14px;}
+  .countdown{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+  .cd-box{
+    background:rgba(138,20,20,0.18);
+    border:1px solid var(--crimson);
+    border-radius:6px;
+    padding:14px 16px;
+    min-width:70px;
+  }
+  .cd-num{font-family:'Playfair Display', serif;font-size:30px;color:var(--gold-soft);font-weight:600;}
+  .cd-unit{font-size:11px;letter-spacing:1px;color:#c99;text-transform:uppercase;margin-top:2px;}
+  .arrived{
+    font-family:'Dancing Script', cursive;font-size:30px;color:var(--gold-soft);
+    text-align:center;
+  }
+
+  .letter-section{margin-bottom:40px;}
+  .section-title{
+    font-family:'Playfair Display', serif;
+    font-size:15px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:14px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .section-title::before{content:'';width:26px;height:1px;background:var(--gold);}
+  p{
+    font-size:19px;line-height:1.85;color:#efe0d4;margin:0 0 18px;
+  }
+  .nickname{
+    color:var(--bright-red);font-style:italic;font-weight:600;
+  }
+
+  .signature-block{
+    text-align:center;margin-top:60px;
+  }
+  .sign-line{font-size:18px;color:#d8b9b9;font-style:italic;margin-bottom:6px;}
+  .sign-name{
+    font-family:'Dancing Script', cursive;
+    font-size:46px;color:var(--gold-soft);
+  }
+
+  .footer-note{
+    text-align:center;margin-top:60px;font-size:13px;color:#7a6a6a;letter-spacing:1px;
+  }
+
+  @media(max-width:480px){
+    .main-title{font-size:42px;}
+    .cd-box{min-width:58px;padding:10px 10px;}
+    .cd-num{font-size:24px;}
+    p{font-size:17px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="petals"></div>
+
+<div id="lockscreen">
+  <div class="lock-card" id="lockcard">
+    <div class="lock-heart">&#10084;</div>
+    <div class="lock-title">A Letter Sealed For You</div>
+    <div class="lock-sub">Enter the password, kuchupuchu</div>
+    <input type="password" id="pwd-input" placeholder="• • • •" maxlength="10" inputmode="numeric">
+    <div class="lock-error" id="lock-error"></div>
+    <br>
+    <button id="unlock-btn">Open</button>
+  </div>
+</div>
+
+<audio id="bgm" loop></audio>
+
+<div id="content">
+  <div class="top-bar">
+    <span></span>
+    <button class="music-btn" id="music-toggle"><i>&#9834;</i> Play music</button>
+  </div>
+
+  <div class="header-block">
+    <div class="eyebrow">Happy Birthday</div>
+    <div class="main-title">My Praneel</div>
+    <div class="subtitle">from your Mahi, forever and always</div>
+  </div>
+
+  <div class="countdown-wrap">
+    <div class="countdown-label" id="countdown-label">Counting down to your birthday</div>
+    <div class="countdown" id="countdown"></div>
+  </div>
+
+  <div class="divider"><span>&#10084;</span></div>
+
+  <div class="letter-section">
+    <p>My babyy,</p>
+    <p>Happy birthday to the boy who somehow became my whole world. I've rewritten this letter in my head a hundred times, and every single time it comes back to the same truth — there is no version of my life story that makes sense without you in it. So today, on the day you were born, I want to give you the one thing that's truly mine to give: my heart, in words.</p>
+  </div>
+
+  <div class="letter-section">
+    <div class="section-title">Where it began</div>
+    <p>Do you remember the first time our eyes actually met, really met, not just a passing glance? I do. Something in that one look undid every wall I had quietly built up over the years. I didn't believe in the whole "eyes are the window to the soul" thing until yours looked straight into mine and I felt seen for the first time. I couldn't explain it then and I still can't fully explain it now — I just knew that look was the beginning of something I wasn't going to be able to walk away from, even if I'd tried.</p>
+    <p>From that one moment of eye contact to now, where I know the sound of your footsteps before you even speak, the exact face you make when you're pretending you're not tired, the little pause before you laugh at your own jokes — every inch of you has slowly, patiently become the most familiar, most comforting thing in my life. I know you the way I know my own heartbeat.</p>
+  </div>
+
+  <div class="letter-section">
+    <div class="section-title">Everything we've built</div>
+    <p>We didn't just fall into knowing each other — we built it, conversation by conversation, fight by fight, late night by late night. I know your silences now, and I know when a silence means you're overthinking and when it just means you're at peace with me beside you. I know the little scar you don't talk about and the story behind it. I know what makes you nervous and what makes you brave. Loving you has meant learning you, and honestly, love, it's been the most beautiful subject I've ever studied.</p>
+  </div>
+
+  <div class="letter-section">
+    <div class="section-title">The future we talk about</div>
+    <p>I love that we dream out loud together — the home we keep half-designing in our heads, the trips we promise each other, the mornings we imagine waking up to without an alarm because we finally live in the same house instead of stealing hours between goodbyes. Every "someday" we've said to each other feels less like a fantasy and more like a plan already in motion. You are the only future I ever picture, love. Not a version of my life — the version.</p>
+  </div>
+
+  <div class="letter-section">
+    <div class="section-title">What you are to me</div>
+    <p>You are not just my boyfriend, Praneel. You are my lifeline — the person I reach for on my best days because I want to share them with you, and on my worst days because you're the only one who can make them feel survivable. You are my kuchupuchu on the days I want to be silly and soft with you, and my steadiest love on the days I need someone to just hold everything together. However I need you, you show up as exactly that. That's not a small thing. That's rare, and I don't take it for granted for even a single day.</p>
+    <p>So today, babyy, I hope your birthday feels even a fraction as special as you make my every single day feel. I hope you know, without any doubt, that you are loved — completely, patiently, endlessly — by a girl who once looked into your eyes and never wanted to look away since.</p>
+  </div>
+
+  <div class="divider"><span>&#10084;</span></div>
+
+  <div class="signature-block">
+    <div class="sign-line">Happy birthday, my love. Here's to every inch of us, and every dream still ahead.</div>
+    <div class="sign-name">Your Mahi</div>
+  </div>
+
+  <div class="footer-note">for my kuchupuchu, my lifeline — always, 04.08</div>
+</div>
+
+<script>
+  // floating petals
+  const petalContainer = document.getElementById('petals');
+  const petalCount = 22;
+  for(let i=0;i<petalCount;i++){
+    const p = document.createElement('div');
+    p.className='petal';
+    p.innerHTML='&#10084;';
+    p.style.left = Math.random()*100+'vw';
+    p.style.fontSize = (10+Math.random()*14)+'px';
+    p.style.animationDuration = (8+Math.random()*10)+'s';
+    p.style.animationDelay = (Math.random()*10)+'s';
+    petalContainer.appendChild(p);
+  }
+
+  // password gate
+  const CORRECT = '0428';
+  const input = document.getElementById('pwd-input');
+  const btn = document.getElementById('unlock-btn');
+  const err = document.getElementById('lock-error');
+  const card = document.getElementById('lockcard');
+  const lockscreen = document.getElementById('lockscreen');
+  const content = document.getElementById('content');
+
+  function tryUnlock(){
+    if(input.value.trim() === CORRECT){
+      lockscreen.classList.add('hidden');
+      content.classList.add('show');
+    } else {
+      err.textContent = 'That\'s not quite it, try again';
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+    }
+  }
+  btn.addEventListener('click', tryUnlock);
+  input.addEventListener('keydown', e => { if(e.key === 'Enter') tryUnlock(); });
+
+  // countdown to Aug 4 (next occurrence, local time)
+  function updateCountdown(){
+    const now = new Date();
+    let year = now.getFullYear();
+    let target = new Date(year, 7, 4, 0, 0, 0); // month index 7 = August
+    if(now > target){
+      // if already past this year's Aug 4, count to next year's
+      target = new Date(year+1, 7, 4, 0, 0, 0);
+    }
+    const diff = target - now;
+    const el = document.getElementById('countdown');
+    const label = document.getElementById('countdown-label');
+
+    if(diff <= 0 || (now.getMonth()===7 && now.getDate()===4)){
+      label.textContent = 'Today is the day';
+      el.innerHTML = '<div class="arrived">Happy Birthday, Praneel &#10084;</div>';
+      return;
+    }
+    const d = Math.floor(diff/(1000*60*60*24));
+    const h = Math.floor((diff/(1000*60*60))%24);
+    const m = Math.floor((diff/(1000*60))%60);
+    const s = Math.floor((diff/1000)%60);
+    el.innerHTML = `
+      <div class="cd-box"><div class="cd-num">${d}</div><div class="cd-unit">days</div></div>
+      <div class="cd-box"><div class="cd-num">${h}</div><div class="cd-unit">hrs</div></div>
+      <div class="cd-box"><div class="cd-num">${m}</div><div class="cd-unit">min</div></div>
+      <div class="cd-box"><div class="cd-num">${s}</div><div class="cd-unit">sec</div></div>
+    `;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // music toggle (no audio source bundled — see note below)
+  const musicBtn = document.getElementById('music-toggle');
+  const bgm = document.getElementById('bgm');
+  let playing = false;
+  musicBtn.addEventListener('click', () => {
+    if(!bgm.src){
+      alert('Add your song file to play it here: open this HTML file in a text editor, find the <audio id="bgm"> tag, and set src="yourfile.mp3" (with the mp3 saved in the same folder). Copyright rules mean I can\'t embed the actual song for you.');
+      return;
+    }
+    if(playing){ bgm.pause(); musicBtn.innerHTML='&#9834; Play music'; }
+    else { bgm.play(); musicBtn.innerHTML='&#9834; Pause music'; }
+    playing = !playing;
+  });
+</script>
+
+</body>
+</html>
